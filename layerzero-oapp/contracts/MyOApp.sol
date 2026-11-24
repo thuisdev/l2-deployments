@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.22;
 
-// L2-11: OApp is imported from LayerZero's devtools (@layerzerolabs/oapp-evm).
+// OApp is imported from LayerZero's devtools (@layerzerolabs/oapp-evm).
 import {OApp, Origin, MessagingFee} from "@layerzerolabs/oapp-evm/contracts/oapp/OApp.sol";
 import {OAppOptionsType3} from "@layerzerolabs/oapp-evm/contracts/oapp/libs/OAppOptionsType3.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
@@ -53,18 +53,18 @@ contract MyOApp is OApp, OAppOptionsType3 {
     // External: state-changing
     // -------------------------------------------------------------------------
 
-    // L2-12: Sends a cross-chain message via _lzSend.
+    // Sends a cross-chain message via _lzSend.
     /// @notice Sends a string to the peer OApp on the destination chain.
     /// @dev Emits MessageSent. msg.value must cover the fee returned by quoteSend;
     ///      any excess is refunded to the caller. Reverts with NoPeer if no peer
-    ///      is set for dstEid (L2-13).
+    ///      is set for dstEid.
     /// @param dstEid  Destination endpoint ID.
     /// @param message The string to send.
     /// @param options Extra execution options (e.g. lzReceive gas); use 0x for none.
     function sendMessage(uint32 dstEid, string calldata message, bytes calldata options) external payable {
         bytes memory payload = abi.encode(message);
 
-        // L2-14: combineOptions merges the owner's enforced options with the caller's options.
+        // combineOptions merges the owner's enforced options with the caller's options.
         _lzSend(
             dstEid, payload, combineOptions(dstEid, SEND, options), MessagingFee(msg.value, 0), payable(msg.sender)
         );
@@ -76,7 +76,7 @@ contract MyOApp is OApp, OAppOptionsType3 {
     // Public: view
     // -------------------------------------------------------------------------
 
-    // L2-14: Estimates the messaging fee before sending.
+    // Estimates the messaging fee before sending.
     /// @notice Returns the fee required to send `message` to `dstEid`.
     /// @dev Uses the same payload and combined options as sendMessage, so the
     ///      quoted fee matches the real cost.
@@ -92,7 +92,7 @@ contract MyOApp is OApp, OAppOptionsType3 {
     {
         bytes memory payload = abi.encode(message);
 
-        // L2-14: Same combined options as in sendMessage.
+        // Same combined options as in sendMessage.
         fee = _quote(dstEid, payload, combineOptions(dstEid, SEND, options), payInLzToken);
     }
 
@@ -100,8 +100,8 @@ contract MyOApp is OApp, OAppOptionsType3 {
     // Internal
     // -------------------------------------------------------------------------
 
-    // L2-12: Receives a cross-chain message via _lzReceive.
-    // L2-13: OAppReceiver only calls this if the caller is the LayerZero endpoint
+    // Receives a cross-chain message via _lzReceive.
+    // OAppReceiver only calls this if the caller is the LayerZero endpoint
     //        and origin.sender is the registered peer for origin.srcEid.
     /// @notice Stores an incoming message from the peer OApp.
     /// @dev Emits MessageReceived. guid, executor and extraData are not needed here.

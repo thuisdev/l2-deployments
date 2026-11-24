@@ -3,7 +3,6 @@ import { ExecutorOptionType } from '@layerzerolabs/lz-v2-utilities'
 import { TwoWayConfig, generateConnectionsConfig } from '@layerzerolabs/metadata-tools'
 import { OAppEnforcedOption, OmniPointHardhat } from '@layerzerolabs/toolbox-hardhat'
 
-// L2-15:
 const optimismContract: OmniPointHardhat = {
     eid: EndpointId.OPTSEP_V2_TESTNET,
     contractName: 'MyOApp',
@@ -14,7 +13,6 @@ const arbitrumContract: OmniPointHardhat = {
     contractName: 'MyOApp',
 }
 
-// L2-14;
 const EVM_ENFORCED_OPTIONS: OAppEnforcedOption[] = [
     {
         msgType: 1,
@@ -24,7 +22,6 @@ const EVM_ENFORCED_OPTIONS: OAppEnforcedOption[] = [
     },
 ]
 
-// L2.13:
 const pathways: TwoWayConfig[] = [
     [
         optimismContract, // Chain A contract

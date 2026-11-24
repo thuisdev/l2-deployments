@@ -18,7 +18,7 @@ contract MyTokenTest is Test {
         _token = new MyToken("AdrianToken", "ADR");
     }
 
-    /// @notice L2-3: Name and symbol come from the constructor arguments.
+    /// @notice Name and symbol come from the constructor arguments.
     function test_constructor_validArgs_setsNameAndSymbol() public view {
         assertEq(_token.name(), "AdrianToken");
         assertEq(_token.symbol(), "ADR");

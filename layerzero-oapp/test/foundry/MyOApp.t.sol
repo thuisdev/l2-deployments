@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.22;
 
-// L2-16: Foundry tests using LayerZero's TestHelperOz5.
+// Foundry tests using LayerZero's TestHelperOz5.
 //        The helper simulates two chains (A and B) locally, so no testnet is needed.
 
 import {MyOApp, MessagingFee} from "../../contracts/MyOApp.sol";
@@ -23,7 +23,7 @@ contract MyOAppTest is TestHelperOz5 {
     // A normal user who sends messages
     address private user = address(0x1);
 
-    // L2-14: Options = 200k gas for _lzReceive on the destination chain
+    // Options = 200k gas for _lzReceive on the destination chain
     bytes private options = OptionsBuilder.newOptions().addExecutorLzReceiveOption(200000, 0);
 
     /// @notice Runs before every test: create 2 chains, deploy 2 OApps, connect them.
@@ -36,7 +36,7 @@ contract MyOAppTest is TestHelperOz5 {
         aOApp = MyOApp(_deployOApp(type(MyOApp).creationCode, abi.encode(address(endpoints[aEid]), address(this))));
         bOApp = MyOApp(_deployOApp(type(MyOApp).creationCode, abi.encode(address(endpoints[bEid]), address(this))));
 
-        // L2-13: Set A and B as peers of each other
+        // Set A and B as peers of each other
         address[] memory oapps = new address[](2);
         oapps[0] = address(aOApp);
         oapps[1] = address(bOApp);
@@ -49,20 +49,20 @@ contract MyOAppTest is TestHelperOz5 {
         assertEq(bOApp.owner(), address(this));
     }
 
-    /// @notice L2-13: A knows B as its peer, and B knows A.
+    /// @notice A knows B as its peer, and B knows A.
     function test_peers_areSet() public view {
         assertEq(aOApp.peers(bEid), addressToBytes32(address(bOApp)));
         assertEq(bOApp.peers(aEid), addressToBytes32(address(aOApp)));
     }
 
-    /// @notice L2-14: quoteSend returns a fee greater than 0.
+    /// @notice quoteSend returns a fee greater than 0.
     function test_quoteSend_returnsFee() public view {
         MessagingFee memory fee = aOApp.quoteSend(bEid, "Hello", options, false);
 
         assertGt(fee.nativeFee, 0);
     }
 
-    /// @notice L2-12: A message sent from A arrives on B.
+    /// @notice A message sent from A arrives on B.
     function test_sendMessage_fromAToB() public {
         MessagingFee memory fee = aOApp.quoteSend(bEid, "Hello B", options, false);
 
@@ -75,7 +75,7 @@ contract MyOAppTest is TestHelperOz5 {
         assertEq(bOApp.lastMessage(), "Hello B");
     }
 
-    /// @notice L2-12: A message sent from B arrives on A.
+    /// @notice A message sent from B arrives on A.
     function test_sendMessage_fromBToA() public {
         MessagingFee memory fee = bOApp.quoteSend(aEid, "Hello A", options, false);
 
@@ -88,7 +88,7 @@ contract MyOAppTest is TestHelperOz5 {
         assertEq(aOApp.lastMessage(), "Hello A");
     }
 
-    /// @notice L2-14: Sending with too little fee fails.
+    /// @notice Sending with too little fee fails.
     function test_sendMessage_withTooLittleFee_reverts() public {
         MessagingFee memory fee = aOApp.quoteSend(bEid, "Hello", options, false);
 
@@ -97,7 +97,7 @@ contract MyOAppTest is TestHelperOz5 {
         aOApp.sendMessage{value: fee.nativeFee - 1}(bEid, "Hello", options);
     }
 
-    /// @notice L2-13: A normal user cannot change the peer.
+    /// @notice A normal user cannot change the peer.
     function test_setPeer_byNonOwner_reverts() public {
         vm.prank(user);
         vm.expectRevert();

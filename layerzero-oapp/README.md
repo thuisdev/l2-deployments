@@ -1,4 +1,4 @@
-# Part C – Cross-Chain Messaging with LayerZero V2 (OApp)
+# Cross-Chain Messaging with LayerZero V2
 
 An omnichain application (`MyOApp`) that sends a string from **OP Sepolia** to **Arbitrum Sepolia** (and back) using LayerZero V2. The receiving contract stores the last message in `lastMessage`.
 
@@ -94,7 +94,7 @@ cast call 0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774 "lastMessage()(string)" --r
 ## Problems & Solutions
 
 1. **Template was configured for Base Sepolia.** I replaced `base-sepolia` with `optimism-sepolia` (`EndpointId.OPTSEP_V2_TESTNET`) in `hardhat.config.ts` and `layerzero.config.ts`.
-2. **Renaming functions broke the build.** After renaming `sendString` → `sendMessage` and `quoteSendString` → `quoteSend` (as required by the spec), `forge build` failed in the test file. The compiler errors showed the exact lines to update; the Hardhat task and test also had to be updated.
+2. **Renaming functions broke the build.** After renaming `sendString` → `sendMessage` and `quoteSendString` → `quoteSend`, `forge build` failed in the test file. The compiler errors showed the exact lines to update; the Hardhat task and test also had to be updated.
 3. **Hardhat cannot use my Foundry keystore.** Deployment with Hardhat needs `PRIVATE_KEY` in `.env`. I exported it from my dev wallet keystore (`cast wallet decrypt-keystore`), used only a wallet with testnet ETH, and made sure `.env` is in `.gitignore`.
 4. **Faucets required a mainnet balance.** The Alchemy and QuickNode faucets rejected my wallet because it has no mainnet ETH. I bridged Sepolia ETH instead: via Superbridge (testnet mode) to OP Sepolia and via the Arbitrum bridge to Arbitrum Sepolia. Superbridge had no route to Arbitrum because it only supports OP Stack chains.
 5. **MetaMask could not connect to OP / Arbitrum Sepolia.** The default RPCs did not respond. I set `https://sepolia.optimism.io` and `https://sepolia-rollup.arbitrum.io/rpc` as RPC URLs. For checking balances, `cast balance` was more reliable anyway.

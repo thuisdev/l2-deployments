@@ -1,4 +1,4 @@
-# Part A – ERC-20 Token on ZKsync Era (Sepolia)
+# ERC-20 on ZKsync Era Sepolia
 
 A fixed-supply ERC-20 token (`AdrianToken`, `ADR`) built on OpenZeppelin v5 and deployed + verified on ZKsync Era Sepolia.
 
@@ -10,7 +10,7 @@ A fixed-supply ERC-20 token (`AdrianToken`, `ADR`) built on OpenZeppelin v5 and 
 | Contract address | `0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774` |
 | Deploy tx | `0x822f7c82f47a6bd329d3518f1355c7d7d0b380f3f29da99f9806d1b22a776ecf` |
 | Verified contract (ZKsync explorer) | [sepolia.explorer.zksync.io](https://sepolia.explorer.zksync.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) |
-| Contract on the explorer named in the spec | [sepolia-era.zksync.network](https://sepolia-era.zksync.network/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) |
+| Same contract on sepolia-era.zksync.network | [sepolia-era.zksync.network](https://sepolia-era.zksync.network/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) |
 | Constructor args | `"AdrianToken"`, `"ADR"` |
 | Initial supply | 1,000,000 ADR (18 decimals), minted to the deployer |
 
@@ -58,7 +58,7 @@ Tests are in `test/MyToken.t.sol` and run with `forge test`.
 
 | Test | Why |
 |---|---|
-| `test_constructor_validArgs_setsNameAndSymbol` | Proves L2-3: name and symbol come from the constructor arguments |
+| `test_constructor_validArgs_setsNameAndSymbol` | Proves name and symbol come from the constructor arguments |
 | `test_constructor_validArgs_mintsSupplyToDeployer` | The deployer receives the full fixed supply and `totalSupply` matches |
 | `test_decimals_default_returns18` | Confirms the OpenZeppelin default of 18 decimals |
 | `test_constructor_emptyName_revertsEmptyName` | Input validation: an empty name must revert with `EmptyName` |

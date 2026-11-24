@@ -1,10 +1,10 @@
-# Part B – Simple Storage Contract in Cairo (Starknet Sepolia)
+# Simple Storage in Cairo (Starknet Sepolia)
 
 A minimal Cairo smart contract that stores a single `felt252` value with a `set_value` and a `get_value` function, tested with `snforge` and deployed to Starknet Sepolia with `sncast`.
 
-### Note on L2-6 (`#[external]` / `#[view]`)
+### Note on `#[external]` and `#[view]`
 
-The spec mentions `#[external]` and `#[view]`. These attributes come from an early Cairo 1.0 version and no longer compile with current Scarb. In current Cairo:
+Older Cairo 1.0 docs use `#[external]` and `#[view]`. These attributes no longer compile with current Scarb. In current Cairo:
 
 - `#[abi(embed_v0)]` on the `impl` block exposes the functions in the contract ABI.
 - The type of `self` decides the behaviour:

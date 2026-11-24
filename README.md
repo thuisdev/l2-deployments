@@ -1,7 +1,7 @@
 # Layer 2 Deployments – ZKsync, Starknet & LayerZero
 
-Three small projects, each deployed and verified on a public testnet, to understand how Layer 2s
-actually differ: an EVM-compatible ZK rollup, a ZK rollup with its own VM and language, and
+Three contracts, each deployed and verified on a public testnet. Side by side they show how Layer 2s
+differ in practice: an EVM-compatible ZK rollup, a ZK rollup with its own VM and language, and
 cross-chain messaging between two optimistic rollups.
 
 **Highlights**
@@ -13,15 +13,13 @@ cross-chain messaging between two optimistic rollups.
 
 **Stack:** Solidity · Cairo · Foundry · Starknet Foundry · Scarb · Hardhat · LayerZero V2 · OpenZeppelin
 
-> Built as part of Metana's Full Stack Web3 Bootcamp.
-
 ---
 
 ## Projects
 
-| Folder | Network | What it is | What it proves |
+| Folder | Network | What it is | Why this one |
 |---|---|---|---|
-| [`zksync-erc20/`](./zksync-erc20) | ZKsync Era Sepolia | Fixed-supply ERC-20 (`ADR`) on OpenZeppelin v5 | Deploying to a ZK rollup with standard EVM tooling, contract verification by matching compiler settings |
+| [`zksync-erc20/`](./zksync-erc20) | ZKsync Era Sepolia | Fixed-supply ERC-20 (`ADR`) on OpenZeppelin v5 | Same Foundry workflow on a ZK rollup, then verification by matching compiler settings |
 | [`starknet-cairo-storage/`](./starknet-cairo-storage) | Starknet Sepolia | Simple storage contract in Cairo | A non-EVM toolchain end to end: interface/impl structure, `felt252`, declare vs. deploy, account abstraction |
 | [`layerzero-oapp/`](./layerzero-oapp) | OP Sepolia ↔ Arbitrum Sepolia | LayerZero V2 OApp sending a string between chains | Peers as a trust whitelist, fee quoting, enforced options, asynchronous delivery |
 
@@ -29,7 +27,7 @@ Each folder has its own README with addresses, transactions, commands, tests and
 
 ## Live on Testnet
 
-| Project | Network | Contract | Proof it works |
+| Project | Network | Contract | On chain |
 |---|---|---|---|
 | ERC-20 `ADR` | ZKsync Era Sepolia | [`0x1ca1…0774`](https://sepolia.explorer.zksync.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) (verified) | [Deploy tx](https://sepolia.explorer.zksync.io/tx/0x822f7c82f47a6bd329d3518f1355c7d7d0b380f3f29da99f9806d1b22a776ecf) · 1,000,000 ADR minted to deployer |
 | Simple storage (Cairo) | Starknet Sepolia | [`0x03a8…a2e1`](https://sepolia.voyager.online/contract/0x03a814d480ff3991a5ac8dea3d5747f96a5cf4a2949ee216dd210c965514a2e1) | [`set_value(42)` tx](https://sepolia.voyager.online/tx/0x07bf2c5414e51c380e3014ac339f401c27a1f77e82595eed7e8f8fd9a0a7653a) · `get_value` returns `0x2a` |
