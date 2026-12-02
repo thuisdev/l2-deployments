@@ -32,7 +32,7 @@ Each folder has its own README with addresses, transactions, commands, tests and
 | ERC-20 `ADR` | ZKsync Era Sepolia | [`0x1ca1…0774`](https://sepolia.explorer.zksync.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) (verified) | [Deploy tx](https://sepolia.explorer.zksync.io/tx/0x822f7c82f47a6bd329d3518f1355c7d7d0b380f3f29da99f9806d1b22a776ecf) · 1,000,000 ADR minted to deployer |
 | Simple storage (Cairo) | Starknet Sepolia | [`0x03a8…a2e1`](https://sepolia.voyager.online/contract/0x03a814d480ff3991a5ac8dea3d5747f96a5cf4a2949ee216dd210c965514a2e1) | [`set_value(42)` tx](https://sepolia.voyager.online/tx/0x07bf2c5414e51c380e3014ac339f401c27a1f77e82595eed7e8f8fd9a0a7653a) · `get_value` returns `0x2a` |
 | LayerZero OApp | OP Sepolia | [`0x1ca1…0774`](https://sepolia-optimism.etherscan.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) | [Message on LayerZero Scan](https://testnet.layerzeroscan.com/tx/0x9b437c2987d293a7db77a5540238a0ea69881b61b76745cf6a3ac1853f10e614) · "Hello from OP" |
-| LayerZero OApp | Arbitrum Sepolia | [`0x1ca1…0774`](https://sepolia.arbiscan.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) | `lastMessage()` returns `"Hello from OP"` |
+| LayerZero OApp | Arbitrum Sepolia | [`0x1ca1…0774`](https://sepolia.arbiscan.io/address/0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774) | [Delivery tx](https://sepolia.arbiscan.io/tx/0x99fe3c9b1c3569a035aeb9b8c32f7eea7d90cc2fe58c2c27f64f0f85d94e884a) · `lastMessage()` returns `"Hello from OP"` |
 
 ```mermaid
 flowchart LR

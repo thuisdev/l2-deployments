@@ -69,7 +69,7 @@ cast send 0x1ca15D24F2A6eD115df255Ad2802CC6Db71F0774 \
 | | Value |
 |---|---|
 | Source tx (OP Sepolia) | [`0x9b437c2987d293a7db77a5540238a0ea69881b61b76745cf6a3ac1853f10e614`](https://sepolia-optimism.etherscan.io/tx/0x9b437c2987d293a7db77a5540238a0ea69881b61b76745cf6a3ac1853f10e614) |
-| Destination tx (Arbitrum Sepolia) | `<full hash from LayerZero Scan, starts with 0x99fe3c9b1c…>` |
+| Destination tx (Arbitrum Sepolia) | [`0x99fe3c9b1c3569a035aeb9b8c32f7eea7d90cc2fe58c2c27f64f0f85d94e884a`](https://sepolia.arbiscan.io/tx/0x99fe3c9b1c3569a035aeb9b8c32f7eea7d90cc2fe58c2c27f64f0f85d94e884a) |
 | LayerZero Scan | [testnet.layerzeroscan.com/tx/0x9b43…e614](https://testnet.layerzeroscan.com/tx/0x9b437c2987d293a7db77a5540238a0ea69881b61b76745cf6a3ac1853f10e614) |
 
 In the logs of the source tx, the endpoint's `PacketSent` event contains the source EID (`0x9d28` = 40232), the destination EID (`0x9d27` = 40231), the peer address, the message as hex (`48656c6c6f2066726f6d204f50` = "Hello from OP") and the enforced gas limit (`0x13880` = 80,000).
